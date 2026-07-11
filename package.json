@@ -1,0 +1,19 @@
+{
+  "name": "toollint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lint tool-calling JSON schemas for missing required fields.",
+  "author": "Moritz Hartmann",
+  "license": "MIT",
+  "bin": {
+    "toollint": "./src/schema-lint.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "lint": "node --experimental-strip-types src/schema-lint.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
