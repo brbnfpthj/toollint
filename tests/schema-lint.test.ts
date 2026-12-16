@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lintToolSchema } from '../src/checks.ts';
+import { loadSchemasFromText } from '../src/schema-lint.ts';
 
 const validSchema = {
   name: 'create_dns_record',
@@ -48,4 +49,10 @@ test('duplicate required entries are reported', () => {
 test('non object parameters are rejected', () => {
   const issues = lintToolSchema({ name: 'x', description: 'x', parameters: [] }, 'dns');
   assert.ok(issues.some((issue) => issue.path === 'dns.parameters' && issue.severity === 'error'));
+});
+
+test('jsonl text loads one schema per line', () => {
+  const text = `${JSON.stringify(validSchema)}\n${JSON.stringify({ ...validSchema, name: 'list_dns_records' })}\n`;
+  const tools = loadSchemasFromText(text, 'tools.jsonl');
+  assert.equal(tools.length, 2);
 });
